@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harini | Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.5em;
+      font-weight: 700;
+      color: #222;
+    }
+
+    .logo span {
+      color: #d63384;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #222;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #d63384;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: url('https://images.unsplash.com/photo-1526378722436-6a3b3e9f0e2c') center/cover no-repeat;
+      position: relative;
+      padding: 0 60px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .hero-text h2 {
+      font-size: 2.5em;
+      color: #2b1e35;
+    }
+
+    .hero-text span {
+      color: #d63384;
+    }
+
+    #typed {
+      color: #d63384;
+      font-size: 1.2em;
+      font-weight: 600;
+      margin-top: 10px;
+      display: inline-block;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      background: #d63384;
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: 0.4s;
+      text-decoration: none;
+      box-shadow: 0 0 15px rgba(214, 51, 132, 0.4);
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      background: #fff;
+      color: #d63384;
+      box-shadow: 0 0 25px rgba(214, 51, 132, 0.6);
+    }
+
+    section {
+      padding: 80px 60px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #2b1e35;
+    }
+
+    .about p, .contact p {
+      max-width: 700px;
+      margin: 20px auto;
+      line-height: 1.7;
+      color: #333;
+    }
+
+    .skills .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .skill {
+      background: rgba(214, 51, 132, 0.15);
+      color: #2b1e35;
+      padding: 10px 25px;
+      border-radius: 20px;
+      transition: 0.3s;
+      border: 1px solid rgba(214, 51, 132, 0.3);
+    }
+
+    .skill:hover {
+      background: #d63384;
+      color: #fff;
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(214, 51, 132, 0.5);
+    }
+
+    .projects .project-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 20px;
+      padding: 30px;
+      width: 280px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 10px rgba(214, 51, 132, 0.1);
+      color: #222;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 25px rgba(214, 51, 132, 0.3);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.5);
+      color: #2b1e35;
+      font-weight: 500;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+      }
+      nav a {
+        margin: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1 class="logo">Harini <span>Portfolio</span></h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content hero-text">
+      <h2>Hello, I'm <span>Harini</span></h2>
+      <h3><span id="typed"></span></h3>
+      <p>A Final Year CSE Student passionate about UI/UX Design.</p>
+      <a href="#projects" class="btn">View My Work</a>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>
+      Enthusiastic Computer Science student seeking to apply analytical and design thinking skills 
+      in real-world projects. Skilled in Figma, Power BI, Python, and Web Technologies with hands-on 
+      internship experience in Data Analytics and UI/UX.
+    </p>
+  </section>
+
+  <section id="skills" class="skills">
+    <h2>Technical & Design Skills</h2>
+    <div class="skill-list">
+      <div class="skill">Figma / UI Design</div>
+      <div class="skill">Wireframing & Prototyping</div>
+      <div class="skill">User Research</div>
+      <div class="skill">Python</div>
+      <div class="skill">SQL</div>
+      <div class="skill">Power BI / Tableau</div>
+      <div class="skill">HTML / CSS / JS</div>
+      <div class="skill">React JS</div>
+    </div>
+  </section>
+
+  <section id="projects" class="projects">
+    <h2>Projects</h2>
+    <div class="project-container">
+      <div class="project-card">
+        <h3>UI/UX Design Case Study</h3>
+        <p>Created a modern mobile app prototype in Figma focusing on simplicity and accessibility.</p>
+      </div>
+      <div class="project-card">
+        <h3>Real Estate Price Trend Analysis</h3>
+        <p>Visualized property price trends using Python and Matplotlib.</p>
+      </div>
+      <div class="project-card">
+        <h3>Sales Dashboard</h3>
+        <p>Developed an interactive Power BI dashboard to track KPIs and revenue trends.</p>
+      </div>
+      <div class="project-card">
+        <h3>Car Parking System</h3>
+        <p>Hardware-based project using Arduino for smart parking management.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>📧 hariniep2004@gmail.com</p>
+    <p>📍 Pudukkottai, Tamil Nadu</p>
+    <a href="https://www.linkedin.com/in/harini-elango-9080b9298" class="btn" target="_blank">Visit LinkedIn</a>
+  </section>
+
+  <footer>
+    <p>© 2025 Harini | Designed with 💖 and passion</p>
+  </footer>
+
+  <!-- Typing Animation -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script>
+    new Typed("#typed", {
+      strings: [
+        "UI/UX Designer 💻",
+        "Creative Thinker 🎨",
+        "Problem Solver 🧩"
+      ],
+      typeSpeed: 80,
+      backSpeed: 40,
+      loop: true
+    });
+  </script>
+</body>
+</html>
